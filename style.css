@@ -1,0 +1,647 @@
+ :root{
+      --bg-image: url('interfaz.jpg'); /* Reemplaza 'background.jpg' por tu imagen de fondo */
+      --accent: rgba(0,0,0,0.55);
+      --white: #ffffff;
+    }*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+
+/* MENÚ DE NAVEGACIÓN SIMPLE */
+.menu {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 12px 0;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    font-family: "Cormorant Garamond", serif;
+}
+
+.menu a:hover {
+    color: #2ecc71; /* verde */
+}
+
+/* DESPLAZAMIENTO SUAVE */
+html {
+    scroll-behavior: smooth;
+}
+
+body{
+  font-family: 'Cormorant Garamond', serif;
+  color:var(--white);
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  position:relative;
+}
+
+/* Sutil overlay para mejorar contraste */
+.bg-overlay{
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+}
+
+/* Header */
+header{
+  position: relative;
+  z-index: 5;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:30px 40px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+/* Placeholder circular logo — reemplaza la imagen dentro del <img id="logo" src="logodef.jpg" alt="Logo Ruta Salvaje" /> */
+.logo-wrap{
+  width:86px;
+  height:86px;
+  border-radius:50%;
+  padding:6px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border: 3px solid rgba(255,255,255,0.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+
+/* Aquí es donde debes poner tu logo redondo. Cambia src del <img id="logo"> */
+.logo-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
+}
+
+.agency{
+  font-size:14px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  font-weight:600;
+}
+
+/* HEADER */
+.header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    z-index: 9999;
+}
+
+/* CONTENEDOR DEL NAV */
+.nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Hero content positioned left, vertically centrado */
+.hero{
+  position:relative;
+  z-index:5;
+  height: calc(100vh - 120px);
+  display:flex;
+  align-items:center;
+  padding-left: 8vw;
+  padding-right: 6vw;
+}
+
+.hero-inner{
+  max-width: 840px;
+}
+
+.tagline{
+  font-size:16px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  opacity:0.95;
+  margin:0 0 18px 0;
+  color: rgba(255,255,255,0.95);
+}
+
+h1{
+  margin:0 0 18px 0;
+  font-weight:800;
+  font-size: clamp(48px, 9vw, 120px); /* escala responsiva */
+  line-height: 0.9;
+  letter-spacing: 2px;
+  text-shadow: 0 6px 30px rgba(0,0,0,0.6);
+}
+
+.subtitle{
+  font-size: clamp(18px, 2.6vw, 28px);
+  max-width:640px;
+  line-height:1.4;
+  font-weight:400;
+  margin-top:6px;
+  color: rgba(255,255,255,0.95);
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width:800px){
+  header{padding:18px}
+  .logo-wrap{width:60px;height:60px}
+  .hero{padding-left:6vw;padding-right:6vw}
+  h1{font-size: clamp(36px, 12vw, 64px)}
+}
+
+@media (max-width:420px){
+  .agency{display:none}
+  .tagline{font-size:13px}
+  .subtitle{font-size:16px}
+}
+
+.side-panel{ position: fixed; top:0; right:-260px; width:260px; height:100vh; background: rgba(0,0,0,0.85); backdrop-filter: blur(6px); padding:40px 28px; display:flex; flex-direction:column; gap:26px; transition: right .35s ease; z-index:20; }
+
+.side-panel.open{
+  right:0;
+}
+
+.panel-nav a{
+  font-size:22px;
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  letter-spacing:1px;
+}
+/* =============================
+   SECCIÓN: RUTA SALVAJE
+   ============================= */
+
+.ruta-salvaje {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* IZQUIERDA */
+.rs-left {
+  width: 48%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 6rem;
+  gap: 3rem;
+}
+
+.rs-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 52px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #263238;
+}
+
+.rs-box {
+  width: 330px;
+  background: #25343a;
+  color: #fff;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  padding: 1.8rem 2rem;
+  border-radius: 16px;
+  line-height: 1.45;
+}
+
+.rs-btn {
+    display: inline-flex;
+    justify-content:center;
+    align-items: center;
+    background-color: #c74d24;   /* NARANJA */
+    color: white;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s ease;
+    margin-top: 20px;
+
+    /* 👉 mueve SOLO el botón hacia la izquierda */
+    transform: translateX(-40px);
+}
+
+.rs-btn:hover {
+    background-color: #a63f1c;  /* NARANJA OSCURO */
+    transform: translateX(-40px) scale(1.05);
+}
+
+/* DERECHA */
+.rs-right {
+  width: 52%;
+  display: flex;
+  gap: 12px;
+  padding-right: 4%;
+}
+
+.rs-img {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+  height: 100%;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 6px white; /* imita la franja blanca */
+}
+
+/* ——— Reemplaza estas imágenes ——— */
+.img-1 { background-image: url("ini1.jpg"); }
+.img-2 { background-image: url("ini2.jpg"); }
+.img-3 { background-image: url("ini3.jpg"); }
+.img-4 { background-image: url("ini4.jpg"); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .ruta-salvaje {
+    flex-direction: column;
+  }
+  .rs-left {
+    width: 100%;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    align-items: center;
+  }
+  .rs-right {
+    width: 100%;
+    height: 50vh;
+    padding: 1rem;
+  }
+  .rs-title {
+    font-size: 48px;
+  }
+}
+/* ----------- SECCIÓN SOBRE NOSOTROS ----------- */
+.sobre-nosotros {
+    width: 100%;
+    text-align: center;
+    font-family: "Cormorant Garamond", serif;
+    color: #263238;
+    padding: 80px 0;
+}
+
+/* Títulos principales */
+.titulo-principal {
+    font-size: 46px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+/* Descripción */
+.descripcion {
+    background-color: #263238;
+    color: white;
+    display: inline-block;
+    padding: 18px 40px;
+    border-radius: 35px;
+    font-size: 20px;
+    max-width: 800px;
+    line-height: 1.5;
+    margin-bottom: 60px;
+}
+
+/* Misión y Visión */
+.mision-vision {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0;
+    width: 80%;
+    margin: 0 auto 100px auto;
+    border: 1px solid #263238;
+}
+
+.mision, .vision {
+    flex: 1;
+    border-right: 1px solid #263238;
+    padding: 25px;
+}
+
+.vision {
+    border-right: none;
+    background-color: #263238;
+    color: white;
+}
+
+.mision h3, .vision h3 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.mision p, .vision p {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* ----------- VALORES + POR QUÉ ELEGIRNOS ----------- */
+.valores-elegirnos {
+    display: flex;
+    justify-content: space-around;
+    align-items: start;
+    padding-top: 60px;
+}
+
+/* Cuadro de valores */
+.valores-box {
+    background-color: #263238;
+    color: white;
+    padding: 40px 60px;
+    border-radius: 35px;
+    width: 420px;
+}
+
+.valores-titulo {
+    font-size: 38px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.valores-lista {
+    list-style: disc;
+    padding-left: 25px;
+    font-size: 24px;
+    line-height: 1.6;
+}
+
+/* Por qué elegirnos */
+.elegirnos-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.elegirnos-titulo {
+    background-color: #263238;
+    color: white;
+    padding: 20px 40px;
+    border-radius: 35px;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.elegir-item {
+    background-color: #263238;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 35px;
+    font-size: 20px;
+    margin-bottom: 20px;
+    width: fit-content;
+}
+/* ----------- SECCIÓN DESTINOS ----------- */
+
+.destinos {
+    text-align: left;
+    font-family: "Cormorant Garamond", serif;
+    padding: 90px 0;
+    color: #263238;
+}
+
+.destinos-contenedor {
+    width: 85%;
+    margin: 0 auto; /* mismo estilo que servicios */
+}
+
+.titulo-destinos {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.linea-destinos {
+    font-size: 32px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.destino {
+    margin-bottom: 50px;
+}
+
+.destino h3 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.destino p {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.destino span {
+    color: #D32F2F;
+    font-weight: 700;
+}
+/* ----------- SECCIÓN SERVICIOS ----------- */
+
+.servicios {
+    text-align: left;
+    font-family: "Cormorant Garamond", serif;
+    padding: 90px 0;
+    color: #263238;
+}
+
+.servicios-contenedor {
+    width: 85%;
+    margin: 0 auto;
+}
+
+.titulo-servicios {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.linea-servicios {
+    font-size: 32px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.servicio {
+    margin-bottom: 50px;
+}
+
+.servicio h3 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.servicio p {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.servicio span {
+    color: #D32F2F;
+    font-weight: 700;
+}
+/*formulario*/
+/* Título principal */
+.titulo-reservaciones {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.titulo-reservaciones::after {
+    content: "-------------------------";
+    display: block;
+    font-size: 1.5rem;
+    margin-top: -10px;
+}
+
+/* Contenedor del formulario */
+.formulario-contenedor {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #263238; /* igual al diseño */
+    padding: 40px;
+    border-radius: 25px;
+    margin-top: 40px;
+}
+
+/* Form */
+#form-reserva h3 {
+    color: white;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+/* Labels */
+#form-reserva label {
+    color: white;
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 5px;
+}
+
+/* Inputs */
+#form-reserva input,
+#form-reserva select,
+#form-reserva textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: #37474F;
+    color: white;
+}
+.checkbox-container {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 10px 0 !important;
+}
+
+.checkbox-container input,
+.checkbox-container label {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Botón enviar */
+#btn-enviar {
+    margin-top: 25px;
+    width: 100%;
+    padding: 15px;
+    background: #6EDB5A;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#btn-enviar:hover {
+    background: #5eca4e;
+}
+
+/* Mensaje de estado */
+.estado {
+    margin-top: 10px;
+    text-align: center;
+    color: white;
+}
+/* ------------------ FOOTER ESTILO FOTO ------------------ */
+
+.contacto-footer {
+    background-image: url("contacto.jpg"); /* tu imagen */
+    background-size: cover;
+    background-position: center;
+    padding: 140px 0;
+    color: white;
+    font-family: "Cormorant Garamond", serif;
+}
+
+.contacto-titulo {
+    font-size: 50px;
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 80px;
+}
+
+/* Contenedor de las dos columnas */
+.contacto-columns {
+    display: flex;
+    justify-content: space-between;
+    width: 80%;
+    margin: auto;
+}
+
+/* Cada columna */
+.contacto-col {
+    width: 45%;
+}
+
+.contacto-col h3 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.contacto-col p {
+    font-size: 26px;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+}
